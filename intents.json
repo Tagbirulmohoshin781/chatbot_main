@@ -1,0 +1,86 @@
+{
+    "intents": [{
+            "tag": "jaundice_symptom",
+            "patterns": ["yellow eyes", "yellow skin", "skin turning yellow", "jaundice symptoms"],
+            "responses": [
+                "Yellowing of the eyes or skin (jaundice) indicates a buildup of bilirubin, which often signals liver dysfunction."
+            ],
+            "follow_up_questions": [
+                "Have you noticed your urine becoming darker (like tea or cola)?",
+                "Are you experiencing any itching (pruritus) along with the yellowing?",
+                "Is the yellowing sudden, or has it developed over several weeks?"
+            ]
+        },
+        {
+            "tag": "abdominal_symptom",
+            "patterns": ["pain in upper right stomach", "swollen belly", "ascites", "liver pain"],
+            "responses": [
+                "Pain or swelling in the upper right abdomen can indicate liver inflammation or fluid buildup known as ascites."
+            ],
+            "follow_up_questions": [
+                "Is the pain a dull ache or sharp/stabbing?",
+                "Have you noticed a rapid increase in your waist size recently?",
+                "Does the pain radiate to your right shoulder or back?"
+            ]
+        },
+        {
+            "tag": "emergency_warning",
+            "patterns": ["vomiting blood", "black stools", "severe confusion", "bloody vomit"],
+            "responses": [
+                "CRITICAL ALERT: These symptoms suggest internal bleeding (variceal bleed) or hepatic encephalopathy."
+            ],
+            "follow_up_questions": [
+                "Please seek emergency medical care immediately. Are you currently alone or with someone who can help?"
+            ]
+        }
+    ],
+    "liver_resource_database": {
+        "patient_friendly": [{
+                "title": "Living with Cirrhosis: A Patient Guide",
+                "author_org": "American Liver Foundation",
+                "publication_year": 2025,
+                "status": "Patient Gold Standard",
+                "category": "Education",
+                "url": "https://liverfoundation.org/resource-center/educational-materials/",
+                "description": "Comprehensive guide on lifestyle adjustments, diet, and managing symptoms."
+            },
+            {
+                "title": "Fatty Liver Disease: Reversing the Trend",
+                "author_org": "Global Liver Institute",
+                "publication_year": 2026,
+                "status": "New Release",
+                "category": "Lifestyle/Prevention",
+                "url": "https://globalliver.org/fatty-liver-resources/",
+                "description": "Updated 2026 protocols for managing NAFLD/MASLD through nutrition."
+            }
+        ],
+        "medical_academic": [{
+                "title": "Chronic Liver Disease and Fibrosis Staging",
+                "author_org": "StatPearls - NCBI",
+                "publication_year": 2024,
+                "status": "Clinical Reference",
+                "category": "Pathology",
+                "url": "https://www.ncbi.nlm.nih.gov/books/NBK554597/",
+                "description": "Deep dive into METAVIR scoring (F0-F4) and biochemical marker interpretation."
+            },
+            {
+                "title": "Advances in AI-Enhanced Liver Ultrasound",
+                "author_org": "European Society of Radiology (ESR)",
+                "publication_year": 2025,
+                "status": "Technical Leader",
+                "category": "Radiology",
+                "url": "https://www.myesr.org/radiology-liver-imaging-2025",
+                "description": "Visual guide on using AI-assisted ultrasound for early cirrhosis detection."
+            },
+            {
+                "title": "Hepatology 2026: Modern Pharmacotherapy",
+                "author_org": "AASLD",
+                "publication_year": 2026,
+                "status": "Gold Standard",
+                "category": "Pharmacology",
+                "url": "https://www.aasld.org/practice-guidelines",
+                "description": "The latest clinical practice guidelines for viral hepatitis and autoimmune liver disease."
+            }
+        ]
+    }
+}

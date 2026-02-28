@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Chatbot</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='style.css')}}"
+    />
+  </head>
+  <body>
+    <div id="login-view" class="login-wrapper">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+
+      <div class="login-container">
+        <div class="login-left">
+          <div class="brand">
+            <div class="brand-logo"><div class="brand-dot"></div></div>
+            <span class="brand-text">circles</span>
+          </div>
+          <h1 class="login-title">Login into<br />your account</h1>
+          <p class="login-subtitle">Let us make the circle bigger!</p>
+        </div>
+
+        <div class="login-right">
+          <div class="login-card">
+            <p id="login-error" class="error-message" style="display: none">
+              Invalid email or password.
+            </p>
+
+            <div class="input-group">
+              <label for="login-email">Email</label>
+              <input
+                type="email"
+                id="login-email"
+                placeholder="name@example.com"
+                value="admin@gmail.com"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="login-password">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                placeholder="Your password"
+                value="123456"
+              />
+            </div>
+
+            <div class="login-card-footer">
+              <span class="signup-link"
+                >Don't have an account? <a href="#">Sign up</a></span
+              >
+              <button class="btn-login" onclick="handleLogin()">Login</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">© 2026 Circle. All Rights Reserved.</div>
+    </div>
+
+    <div id="chat-view" class="chat-layout" style="display: none">
+      <aside class="chat-sidebar">
+        <button class="btn-new-chat">
+          <i class="fa-solid fa-plus"></i> New Chat
+        </button>
+
+        <div class="sidebar-section">
+          <h4 class="sidebar-title">Recent Storage</h4>
+          <ul class="sidebar-list">
+            <li><i class="fa-regular fa-message"></i> Fatty Liver Diagnosis</li>
+            <li>
+              <i class="fa-regular fa-message"></i> Hepatitis B Guidelines
+            </li>
+            <li>
+              <i class="fa-regular fa-file-pdf"></i> Blood_Test_Report.pdf
+            </li>
+            <li>
+              <i class="fa-regular fa-message"></i> Diet plan for Cirrhosis
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button class="btn-sidebar-setting">
+            <i class="fa-solid fa-gear"></i> Settings
+          </button>
+        </div>
+      </aside>
+
+      <div class="chat-wrapper">
+        <header class="chat-header">
+          <div class="chat-brand">
+            <i class="fa-solid fa-stethoscope text-blue"></i>
+            <span>Medical AI</span>
+          </div>
+
+          <div class="chat-header-actions">
+            <div class="profile-icon" title="Admin User">
+              <img
+                src="https://ui-avatars.com/api/?name=Admin+User&background=60a5fa&color=fff"
+                alt="Profile"
+              />
+            </div>
+            <button class="btn-logout" onclick="handleLogout()">Logout</button>
+          </div>
+        </header>
+
+        <main class="chat-messages" id="messageFormeight">
+          <div class="message-row ai-row">
+            <div class="message-avatar ai-avatar">
+              <i class="fa-solid fa-sparkles"></i>
+            </div>
+            <div class="message-content">
+              Hello, Admin. I am your AI Medical Assistant. How can I help you
+              today?
+            </div>
+          </div>
+        </main>
+
+        <footer class="chat-input-container">
+          <div class="chat-input-box">
+            <form id="messageArea" class="chat-form">
+              <input
+                type="text"
+                id="text"
+                name="msg"
+                placeholder="Ask a medical question..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" id="send" class="btn-send">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+          <div class="chat-disclaimer">
+            Medical AI can make mistakes. Always verify critical health
+            information with a professional.
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        // Check session on load
+        if (sessionStorage.getItem("loggedIn") === "true") {
+          showView("chat-view");
+        } else {
+          showView("login-view");
+        }
+      });
+
+      function showView(viewId) {
+        $("#login-view, #chat-view").hide();
+        $("#" + viewId).fadeIn(300);
+        $("#login-error").hide();
+      }
+
+      // --- LOGIN LOGIC ---
+      function handleLogin() {
+        const email = $("#login-email").val().trim();
+        const password = $("#login-password").val().trim();
+
+        // Hardcoded Credentials
+        if (email === "admin@gmail.com" && password === "123456") {
+          sessionStorage.setItem("loggedIn", "true");
+          showView("chat-view");
+
+          // Clear password for security
+          $("#login-password").val("");
+        } else {
+          $("#login-error").text("Incorrect email or password.").fadeIn(200);
+        }
+      }
+
+      // Allow pressing Enter to login
+      $("#login-password").keypress(function (e) {
+        if (e.which == 13) handleLogin();
+      });
+
+      // --- LOGOUT LOGIC ---
+      function handleLogout() {
+        sessionStorage.removeItem("loggedIn");
+
+        // Keep only the initial greeting, remove all other messages
+        $("#messageFormeight").html(`
+                <div class="message-row ai-row">
+                    <div class="message-avatar ai-avatar"><i class="fa-solid fa-sparkles"></i></div>
+                    <div class="message-content">Hello, Admin. I am your AI Medical Assistant. How can I help you today?</div>
+                </div>
+            `);
+        showView("login-view");
+      }
+
+      // --- CHAT LOGIC ---
+      $(document).ready(function () {
+        $("#messageArea").on("submit", function (event) {
+          event.preventDefault();
+
+          const rawText = $("#text").val().trim();
+          if (!rawText) return;
+
+          // Append User Message
+          const userHtml = `
+                    <div class="message-row user-row">
+                        <div class="message-content user-content">${rawText}</div>
+                    </div>`;
+
+          $("#text").val("");
+          $("#messageFormeight").append(userHtml);
+          scrollToBottom();
+
+          // Show loading indicator
+          const loadingId = "loading-" + Date.now();
+          const loadingHtml = `
+                    <div class="message-row ai-row" id="${loadingId}">
+                        <div class="message-avatar ai-avatar"><i class="fa-solid fa-sparkles"></i></div>
+                        <div class="message-content loading-dots">
+                            <span>.</span><span>.</span><span>.</span>
+                        </div>
+                    </div>`;
+          $("#messageFormeight").append(loadingHtml);
+          scrollToBottom();
+
+          // Fetch AI Response
+          $.ajax({
+            data: { msg: rawText },
+            type: "POST",
+            url: "/get",
+          })
+            .done(function (data) {
+              $("#" + loadingId).remove(); // Remove loader
+
+              const botHtml = `
+                        <div class="message-row ai-row">
+                            <div class="message-avatar ai-avatar"><i class="fa-solid fa-sparkles"></i></div>
+                            <div class="message-content">${data}</div>
+                        </div>`;
+              $("#messageFormeight").append(botHtml);
+              scrollToBottom();
+            })
+            .fail(function () {
+              $("#" + loadingId).remove();
+              const errHtml = `
+                        <div class="message-row ai-row">
+                            <div class="message-avatar ai-avatar"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="message-content text-error">Failed to connect to server.</div>
+                        </div>`;
+              $("#messageFormeight").append(errHtml);
+              scrollToBottom();
+            });
+        });
+      });
+
+      function scrollToBottom() {
+        const chatBox = document.getElementById("messageFormeight");
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    </script>
+  </body>
+</html>
